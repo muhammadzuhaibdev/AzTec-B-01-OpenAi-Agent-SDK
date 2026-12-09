@@ -29,7 +29,6 @@ def get_my_profile(wrapper: RunContextWrapper[StudentContext]) -> str:
     Returns: Student ID, name, and course."""
     print(wrapper.context)
     student = wrapper.context
-    
     return f"ID: {student.student_id}, Name: {student.name}, Course: {student.course}"
 
 agent = Agent[StudentContext](
@@ -38,10 +37,10 @@ agent = Agent[StudentContext](
     model= OpenAIChatCompletionsModel(model="gemini-3.5-flash-lite",openai_client=client),
     tools=[get_my_profile],
 )
-context = StudentContext(101, "Ali", "Agentic AI")
+student_info = StudentContext(101, "Ali", "Agentic AI")
 
 query = input("Ask about your profile: ")
 
-result = Runner.run_sync(agent, query, context=context)
+result = Runner.run_sync(agent, query, context=student_info)
 
 print(result.final_output)
